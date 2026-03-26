@@ -1,5 +1,6 @@
 package com.eventmanagement.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -35,7 +36,6 @@ public class EventServiceImpl implements EventService {
     public Event createEvent(Event event, String creatorEmail) {
 
         User creator = userRepository.findByEmail(creatorEmail).orElse(null);
-
         event.setCreatedBy(creator);
         event.setStatus(EventStatus.PENDING);
         event.setAvailableSeats(event.getCapacity());
@@ -119,5 +119,49 @@ public class EventServiceImpl implements EventService {
        @Override
        public List<Registration> getRegistrationsByEvent(Long eventId) {
            return registrationRepository.findByEventId(eventId);
+       }
+       
+       @Override
+       public List<Event> searchEvents(String title, String category, LocalDate date) {
+
+           if (title != null && !title.isEmpty()) {
+               return eventRepository
+                       .findByStatusAndTitleContainingIgnoreCase(EventStatus.APPROVED, title);
+           }
+
+           if (category != null && !category.isEmpty()) {
+               return eventRepository
+                       .findByStatusAndCategory(EventStatus.APPROVED, category);
+           }
+
+           if (date != null) {
+               return eventRepository
+                       .findByStatusAndDate(EventStatus.APPROVED, date);
+           }
+
+           return eventRepository.findByStatus(EventStatus.APPROVED);
+       }
+       @Override
+       public List<Event> getUpcomingApprovedEvents() {
+
+           LocalDate today = LocalDate.now();
+
+           return eventRepository
+                   .findByStatusAndDate(
+                           EventStatus.APPROVED,
+                           today
+                   );
+       }
+       
+       @Override
+       public List<Event> getApprovedUpcomingEvents() {
+
+           LocalDate today = LocalDate.now();
+
+           return eventRepository
+                   .findByStatusAndDate(
+                           EventStatus.APPROVED,
+                           today
+                   );
        }
 }

@@ -51,6 +51,8 @@ public class RegistrationServiceImpl implements RegistrationService {
         return "Registration successful";
     }
     
+    
+    
     @Override
     public void register(Long eventId, String studentEmail) {
 
@@ -72,4 +74,10 @@ public class RegistrationServiceImpl implements RegistrationService {
         User user = userRepository.findByEmail(userEmail).orElse(null);
         return registrationRepository.findByUser(user);
     }
-}
+    
+    @Override
+    public Registration getRegistrationById(Long id) {
+        return registrationRepository.findById(id).orElse(null);
+    }
+    
+    }

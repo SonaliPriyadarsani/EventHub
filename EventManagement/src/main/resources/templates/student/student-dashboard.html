@@ -18,6 +18,29 @@
 <!-- DASHBOARD CONTENT -->
 <div class="container my-5">
     <h2 class="mb-5 text-center">Welcome EventStar</h2>
+    
+    <div class="row text-center mb-5">
+
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total Events</h5>
+<h3 th:text="${totalEvents}">0</h3>
+                            
+             </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5 class="card-title">My Registrations</h5>
+<h3 th:text="${totalRegistrations}">0</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
 
     <div class="row g-4">
 
@@ -25,8 +48,7 @@
         <div class="col-md-4">
             <div class="student-card text-center p-3">
                 <div class="card-image mb-3">
-        <img src="/images/event_s.jpg" class="card-image">
-                </div>
+<img th:src="@{/images/event_s.jpg}" class="card-image">                </div>
                 <h5 class="card-title">Events</h5>
                 <p class="card-text">View all approved events</p>
                 <a th:href="@{/student/events}" class="btn btn-primary btn-sm">
@@ -39,8 +61,7 @@
         <div class="col-md-4">
             <div class="student-card text-center p-3">
                 <div class="card-image mb-3">
-        <img src="/images/eventreg.jpg" class="card-image">
-                </div>
+<img th:src="@{/images/eventreg.jpg}" class="card-image">                </div>
                 <h5 class="card-title">My Registrations</h5>
                 <p class="card-text">Events you have registered for</p>
                 <a th:href="@{/student/my-registrations}" class="btn btn-success btn-sm">
@@ -53,8 +74,7 @@
         <div class="col-md-4">
             <div class="student-card text-center p-3">
                 <div class="card-image mb-3">
-        <img src="/images/feed.jpg" class="card-image">
-                </div>
+<img th:src="@{/images/feed.jpg}" class="card-image">                </div>
                 <h5 class="card-title">Feedback</h5>
                 <p class="card-text">Give feedback for events</p>
                 <a th:href="@{/student/feedback}" class="btn btn-warning btn-sm">

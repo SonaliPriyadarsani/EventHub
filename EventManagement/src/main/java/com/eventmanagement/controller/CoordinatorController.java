@@ -1,5 +1,7 @@
 package com.eventmanagement.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -40,12 +42,16 @@ public class CoordinatorController {
     }
     
     @GetMapping("/manage-events")
-    public String manageEvents(Model model, Authentication auth) {
-        model.addAttribute("events",
-                eventService.getEventsByCoordinator(auth.getName()));
+    public String manageEvents(Model model, Authentication authentication) {
+
+        String username = authentication.getName();
+
+        List<Event> events = eventService.getEventsByCoordinator(username);
+
+        model.addAttribute("events", events);
+
         return "coordinator/manage-events";
-    }
-    @GetMapping("/delete-event/{id}")
+    }    @GetMapping("/delete-event/{id}")
     public String deleteEvent(@PathVariable Long id, Authentication auth) {
 
         Event event = eventService.getEventById(id);
