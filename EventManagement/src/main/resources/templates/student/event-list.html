@@ -14,44 +14,18 @@
 <!-- HEADER -->
 <div th:replace="fragments/header"></div>
 
+<div th:if="${success}" class="alert alert-success text-center">
+    <span th:text="${success}"></span>
+</div>
+
+<div th:if="${error}" class="alert alert-danger text-center">
+    <span th:text="${error}"></span>
+</div>
+
 <!-- EVENTS GRID -->
 <div class="container my-5">
     <h2 class="mb-4 text-center">Available Events</h2>
-<form class="row g-3 mb-4"
-      th:action="@{/event/student/search}"
-      method="get">
 
-    <div class="col-md-4">
-        <input type="text"
-               name="title"
-               class="form-control"
-               placeholder="Search event by title">
-    </div>
-
-    <div class="col-md-3">
-        <select name="category" class="form-select">
-            <option value="">All Categories</option>
-            <option value="Technical">Technical</option>
-            <option value="Cultural">Cultural</option>
-            <option value="Sports">Sports</option>
-            <option value="Workshop">Workshop</option>
-        </select>
-    </div>
-
-    <div class="col-md-3">
-        <input type="date"
-               name="date"
-               class="form-control">
-    </div>
-
-    <div class="col-md-2">
-        <button type="submit"
-                class="btn btn-primary w-100">
-            Search
-        </button>
-    </div>
-
-</form>
     <div class="row g-4">
         <div class="col-md-4" th:each="event : ${events}">
             <div class="card event-card h-100 shadow-sm">
@@ -87,18 +61,17 @@
                     <!-- Register Button -->
                     <div class="mt-auto">
 
-                        <!-- If seats available -->
-                        <form th:if="${event.availableSeats > 0}"
-                              th:action="@{'/student/register/' + ${event.id}}"
-                              method="post">
+<form th:action="@{/student/register}" method="post">
 
-                            <button type="submit"
-                                    class="btn btn-success w-100">
-                                Register
-                            </button>
+    <input type="hidden" name="eventId" th:value="${event.id}" />
 
-                        </form>
+    <button type="submit"
+            class="btn btn-success w-100"
+            th:if="${event.availableSeats > 0}">
+        Register
+    </button>
 
+</form>
                         <!-- If event full -->
                         <button th:if="${event.availableSeats == 0}"
                                 class="btn btn-danger w-100"

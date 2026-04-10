@@ -19,20 +19,34 @@
     <h2 class="mb-4 text-center">Event Feedback</h2>
 
     <div class="feedback-card p-4 mx-auto shadow-sm">
-        <form th:action="@{/student/feedback}" method="post">
-            <div class="mb-3">
-                <input class="form-control" type="number" min="1" max="5" placeholder="Rating (1-5)" required>
-            </div>
+        <form th:action="@{/student/submit-feedback}" method="post">
 
-            <div class="mb-3">
-                <textarea class="form-control" rows="4" placeholder="Comments" required></textarea>
-            </div>
+    <!-- ✅ ADD THIS (VERY IMPORTANT) -->
+    <input type="hidden" name="eventId" th:value="${eventId}" />
 
-            <button type="submit" class="btn btn-success w-100">
-                Submit Feedback
-            </button>
-        </form>
+    <div class="mb-3">
+        <input class="form-control"
+               type="number"
+               name="rating"
+               min="1" max="5"
+               placeholder="Rating (1-5)"
+               required>
     </div>
+
+    <div class="mb-3">
+        <textarea class="form-control"
+                  name="comments"
+                  rows="4"
+                  placeholder="Comments"
+                  required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">
+        Submit Feedback
+    </button>
+
+</form>
+            </div>
 </div>
 
 <!-- FOOTER -->

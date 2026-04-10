@@ -1,60 +1,91 @@
 @charset "ISO-8859-1";
-/* ================= HEADER ================= */
 
+/* ================= HEADER ================= */
 .main-navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 40px;
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: #fff;
+    padding: 12px 35px;
+
+    /* modern soft background */
+    background: #ffffff;
+    color: #111827;
+
     position: sticky;
     top: 0;
     z-index: 1000;
+
+    /* subtle shadow */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
 }
 
+/* ================= LEFT ================= */
 .nav-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .nav-logo {
-    height: 40px;
-    width: 100px;
+    height: 38px;
+    width: 90px;
+    object-fit: contain;
 }
 
 .nav-title {
-    font-size: 18px;
-    font-weight: 400;
+    font-size: 17px;
+    font-weight: 600;
+    color: #1f2937;
 }
 
+/* ================= MENU ================= */
 .nav-menu {
     list-style: none;
     display: flex;
-    gap: 22px;
+    gap: 20px;
     margin: 0;
     padding: 0;
 }
 
 .nav-menu li a {
     text-decoration: none;
-    color: #e5e7eb;
+    color: #4b5563;
     font-weight: 500;
-    transition: color 0.3s ease;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* hover underline animation */
+.nav-menu li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -4px;
+    background: #22c55e;
+    transition: 0.3s ease;
 }
 
 .nav-menu li a:hover {
-    color: #38bdf8;
+    color: #111827;
 }
 
+.nav-menu li a:hover::after {
+    width: 100%;
+}
+
+/* ================= LOGOUT BUTTON ================= */
 .logout-btn {
     padding: 6px 14px;
-    border-radius: 6px;
+    border-radius: 20px;
     background: #ef4444;
     color: white !important;
+    font-size: 14px;
+    transition: all 0.3s ease;
 }
 
 .logout-btn:hover {
     background: #dc2626;
+    transform: scale(1.05);
 }

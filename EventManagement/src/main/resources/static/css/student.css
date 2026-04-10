@@ -1,261 +1,181 @@
 @charset "ISO-8859-1";
+
 /* ================= BODY ================= */
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #f4f6f9;
+    background: #f3f7f5;
 }
 
-/* ================= STUDENT CARDS ================= */
-.student-card {
-    background: white;
-    border-radius: 12px;
-    padding: 25px 15px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeUp 0.8s ease;
-}
-
-.student-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-}
-
-.card-image {
-    height: 120px;
-    width : 325px;
-    background: #e5e7eb;
-    border-radius: 12px;
-}
-
-/* ================= TEXT ================= */
-.card-title {
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.card-text {
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-/* ================= BUTTONS ================= */
-.btn-sm {
-    padding: 6px 12px;
-}
-
-/* ================= ANIMATION ================= */
+/* ================= COMMON ANIMATION ================= */
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* ================= STUDENT CARD ================= */
+.student-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    animation: fadeUp 0.6s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+}
+
+/* image */
+.card-image {
+    height: 150px;
+    width: 100%;
+    background: #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= TEXT ================= */
+.card-title {
+    font-weight: 600;
+    margin: 10px 0;
+    color: #111827;
+}
+
+.card-text {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+/* ================= BUTTON ================= */
+.btn-sm {
+    padding: 6px 14px;
+    border-radius: 8px;
 }
 
 /* ================= EVENT CARD ================= */
 .event-card {
-    border-radius: 12px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeUp 0.8s ease;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    animation: fadeUp 0.6s ease;
 }
 
 .event-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
 }
 
 .event-image img {
     height: 180px;
-    object-fit: cover;
     width: 100%;
-    border-radius: 8px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-/* Fade-in animation */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ================= TEXT ================= */
 .event-card h2 {
     font-weight: 600;
+    color: #111827;
 }
 
 .event-card p {
-    font-size: 15px;
-}
-
-/* ================= BUTTON ================= */
-.event-card .btn {
-    padding: 8px 18px;
-    border-radius: 8px;
-}
-
-/* ================= ANIMATION ================= */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-/* ================= STUDENT EVENT CARD ================= */
-.student-card {
-    background: white;
-    border-radius: 12px;
-    padding: 25px 15px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeUp 0.8s ease;
-}
-
-.student-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-}
-
-.card-image {
-    height: 150px;
-    background: #e5e7eb;
-    border-radius: 12px;
-    transition: transform 0.3s ease;
-}
-
-.card-image:hover {
-    transform: scale(1.05);
-}
-
-/* Card Text */
-.card-title {
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.card-text {
     font-size: 14px;
-    margin-bottom: 10px;
+    color: #6b7280;
 }
 
-/* Buttons */
-.btn-sm {
-    padding: 6px 12px;
+/* ================= EVENT BUTTON ================= */
+.event-card .btn {
+    padding: 8px 16px;
     border-radius: 8px;
+    background: #22c55e;
+    border: none;
+    color: white;
 }
 
-/* Fade animation */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.event-card .btn:hover {
+    background: #16a34a;
 }
 
 /* ================= FEEDBACK CARD ================= */
 .feedback-card {
     max-width: 500px;
-    background: white;
-    border-radius: 12px;
-    padding: 30px 20px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeUp 0.8s ease;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    animation: fadeUp 0.6s ease;
 }
 
 .feedback-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    transform: translateY(-5px);
 }
 
-/* Input focus */
+/* input focus */
 .feedback-card .form-control:focus,
 .feedback-card textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 0.2rem rgba(37,99,235,0.25);
+    border-color: #22c55e;
+    box-shadow: 0 0 0 0.15rem rgba(34,197,94,0.25);
     outline: none;
-    transition: all 0.3s ease;
 }
 
-/* Submit button hover */
+/* button */
+.feedback-card .btn-success {
+    background: #22c55e;
+    border: none;
+}
+
 .feedback-card .btn-success:hover {
+    background: #16a34a;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
 }
 
-/* Fade-in animation */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ================= REGISTRATIONS CARD ================= */
+/* ================= REGISTRATION CARD ================= */
 .registrations-card {
-    background: white;
-    border-radius: 12px;
-    padding: 30px 20px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-    animation: fadeUp 0.8s ease;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    animation: fadeUp 0.6s ease;
 }
 
 .registrations-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
 }
 
-/* Table styling */
+/* ================= TABLE ================= */
 .table-hover tbody tr:hover {
-    background-color: #f1f5f9;
+    background-color: #f0fdf4;
     cursor: pointer;
 }
 
-/* Badge */
+/* ================= BADGE ================= */
 .badge {
-    font-size: 0.9em;
-    padding: 0.45em 0.7em;
+    font-size: 0.85em;
+    padding: 0.4em 0.7em;
+    border-radius: 6px;
 }
 
-/* Fade-in animation */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
+/* ================= IMAGE ================= */
 .registration-image img {
     height: 180px;
-    object-fit: cover;
     width: 100%;
-    border-radius: 8px;
+    object-fit: cover;
+    border-radius: 10px;
 }
-
-

@@ -55,6 +55,36 @@
             This report helps administrators track platform usage,
             event activity, and student participation trends.
         </p>
+        <!-- EVENT REPORT TABLE -->
+<div class="card admin-card mt-5 p-4">
+
+    <h5 class="text-center mb-4">Event Reports</h5>
+
+    <table class="table table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Event Name</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="event : ${events}">
+                <td th:text="${event.title}"></td>
+                <td th:text="${event.date}"></td>
+
+                <td>
+                    <a th:href="@{'/admin/report/' + ${event.eventId}}"
+                       class="btn btn-danger btn-sm">
+                        Download PDF
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
     </div>
 
 </div>

@@ -27,48 +27,40 @@ public class RegistrationServiceImpl implements RegistrationService {
     @Override
     public String registerForEvent(Long eventId, String userEmail) {
 
-        User user = userRepository.findByEmail(userEmail).orElse(null);
-        Event event = eventRepository.findById(eventId).orElse(null);
+        User user = userRepository.findByEmail(userEmail)
+                .orElse(null);
+
+        Event event = eventRepository.findById(eventId)
+                .orElse(null);
 
         if (user == null || event == null) {
             return "Invalid user or event";
         }
 
+        // ✅ Duplicate check
+        if (registrationRepository.existsByUserAndEvent(user, event)) {
+            return "Already registered!";
+        }
+
+        // ✅ Seat check
         if (event.getAvailableSeats() <= 0) {
-            return "No seats available";
+            return "Event Full!";
         }
 
-        if (registrationRepository.findByUserAndEvent(user, event).isPresent()) {
-            return "Already registered for this event";
-        }
-
+        // ✅ Save registration
         Registration registration = new Registration(user, event);
         registrationRepository.save(registration);
 
+        // ✅ Reduce seats
         event.setAvailableSeats(event.getAvailableSeats() - 1);
         eventRepository.save(event);
 
-        return "Registration successful";
-    }
+        
+
+        return "Registration successful!";
+    }    
     
-    
-    
-    @Override
-    public void register(Long eventId, String studentEmail) {
-
-        Event event = eventRepository.findById(eventId)
-                .orElseThrow(() -> new RuntimeException("Event not found"));
-
-        User student = userRepository.findByEmail(studentEmail)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        Registration registration = new Registration();
-        registration.setEvent(event);
-        registration.setUser(student);
-
-        registrationRepository.save(registration);
-    }
-    @Override
+       @Override
     public List<Registration> getRegistrationsByUser(String userEmail) {
 
         User user = userRepository.findByEmail(userEmail).orElse(null);
@@ -79,5 +71,5 @@ public class RegistrationServiceImpl implements RegistrationService {
     public Registration getRegistrationById(Long id) {
         return registrationRepository.findById(id).orElse(null);
     }
-    
+     
     }

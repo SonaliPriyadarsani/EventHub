@@ -13,5 +13,7 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     List<Registration> findByUser(User user);
     List<Registration> findByEventId(Long eventId);
+    boolean existsByUserAndEvent(User user, Event event);
+    long countByEvent(Event event);
 
 }

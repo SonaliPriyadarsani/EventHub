@@ -15,6 +15,8 @@ import com.eventmanagement.service.EventService;
 import com.eventmanagement.service.ReportService;
 import com.eventmanagement.service.UserService;
 
+import jakarta.servlet.http.HttpServletResponse;
+
 @Controller
 public class AdminController {
 
@@ -26,6 +28,7 @@ public class AdminController {
     
     @Autowired
     private UserService userService;
+    
 
     @GetMapping("/admin/dashboard")
     public String adminDashboard() {
@@ -44,6 +47,14 @@ public class AdminController {
         return "admin/approve-events";
     }
 
+    
+    @GetMapping("/admin/report/{eventId}")
+    public void downloadReport(@PathVariable Long eventId,
+                               HttpServletResponse response) {
+
+        reportService.generateEventReport(eventId, response);
+    }
+    
     @GetMapping("/admin/reports")
     public String viewReports(Model model) {
 
@@ -51,8 +62,8 @@ public class AdminController {
         model.addAttribute("totalEvents", reportService.getTotalEvents());
         model.addAttribute("totalRegistrations",
                 reportService.getTotalRegistrations());
-        model.addAttribute("eventReport",
-                reportService.getRegistrationsPerEvent());
+
+        model.addAttribute("events", reportService.getAllEvents());
 
         return "admin/reports";
     }
@@ -90,6 +101,5 @@ public class AdminController {
         userService.deleteUserById(id);
         return "redirect:/admin/manage-users";
     }
-    
    
 }

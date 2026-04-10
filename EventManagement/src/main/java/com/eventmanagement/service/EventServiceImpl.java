@@ -31,19 +31,39 @@ public class EventServiceImpl implements EventService {
     @Autowired
     private RegistrationRepository registrationRepository;
 
-
+    @Autowired
+    private EmailService emailService;
+    
     @Override
     public Event createEvent(Event event, String creatorEmail) {
 
         User creator = userRepository.findByEmail(creatorEmail).orElse(null);
+
         event.setCreatedBy(creator);
         event.setStatus(EventStatus.PENDING);
         event.setAvailableSeats(event.getCapacity());
 
-        return eventRepository.save(event);
-    }
+        Event savedEvent = eventRepository.save(event);
 
-    @Override
+        List<User> admins = userRepository.findByRole(Role.ADMIN);
+
+        for (User admin : admins) {
+            emailService.sendEmail(
+                    admin.getEmail(),
+                    "New Event Approval Required",
+                    "Hello Admin,\n\n" +
+                    "A new event has been created and requires your approval.\n\n" +
+                    "Event Title: " + event.getTitle() + "\n" +
+                    "Category: " + event.getCategory() + "\n" +
+                    "Date: " + event.getDate() + "\n" +
+                    "Created By: " + creator.getName() + "\n\n" +
+                    "Please login to approve/reject the event.\n\n" +
+                    "Link: http://localhost:8080"
+            );
+        }
+
+        return savedEvent;
+    }    @Override
     public List<Event> getAllEvents() {
         return eventRepository.findAll();
     }
@@ -56,11 +76,50 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public Event approveEvent(Long eventId) {
+
         Event event = eventRepository.findById(eventId).orElseThrow();
+
         event.setStatus(EventStatus.APPROVED);
-        return eventRepository.save(event);
-    }
-    @Override
+
+        Event updatedEvent = eventRepository.save(event);
+
+        User coordinator = event.getCreatedBy();
+
+        if (coordinator != null) {
+            emailService.sendEmail(
+                    coordinator.getEmail(),
+                    "Event Approved 🎉",
+                    "Hello " + coordinator.getName() + ",\n\n" +
+                    "Your event has been APPROVED by Admin.\n\n" +
+                    "Event Details:\n" +
+                    "Title: " + event.getTitle() + "\n" +
+                    "Category: " + event.getCategory() + "\n" +
+                    "Date: " + event.getDate() + "\n\n" +
+                    "Now students can view and register for your event.\n\n" +
+                    "Thank you!"
+            );
+        }
+
+        List<User> students = userRepository.findByRole(Role.STUDENT);
+
+        for (User student : students) {
+            emailService.sendEmail(
+                    student.getEmail(),
+                    "New Event Available 📢",
+                    "Hello " + student.getName() + ",\n\n" +
+                    "A new event has been approved and is now open for registration.\n\n" +
+                    "Event Details:\n" +
+                    "Title: " + event.getTitle() + "\n" +
+                    "Category: " + event.getCategory() + "\n" +
+                    "Date: " + event.getDate() + "\n\n" +
+                    "Click below to view/register:\n" +
+                    "http://localhost:8080\n\n" +
+                    "Don't miss it!"
+            );
+        }
+
+        return updatedEvent;
+    }    @Override
     public Event rejectEvent(Long eventId) {
         Event event = eventRepository.findById(eventId).orElse(null);
         if (event != null) {
@@ -142,26 +201,10 @@ public class EventServiceImpl implements EventService {
            return eventRepository.findByStatus(EventStatus.APPROVED);
        }
        @Override
-       public List<Event> getUpcomingApprovedEvents() {
-
-           LocalDate today = LocalDate.now();
-
-           return eventRepository
-                   .findByStatusAndDate(
-                           EventStatus.APPROVED,
-                           today
-                   );
+       public List<Event> getUpcomingEvents() {
+           return eventRepository.findByStatusAndDateGreaterThanEqual(
+                   EventStatus.APPROVED,
+                   LocalDate.now()
+           );
        }
-       
-       @Override
-       public List<Event> getApprovedUpcomingEvents() {
-
-           LocalDate today = LocalDate.now();
-
-           return eventRepository
-                   .findByStatusAndDate(
-                           EventStatus.APPROVED,
-                           today
-                   );
        }
-}

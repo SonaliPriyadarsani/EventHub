@@ -10,6 +10,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import com.eventmanagement.security.JwtFilter;
 
 import com.eventmanagement.security.CustomLoginSuccessHandler;
 
@@ -19,6 +22,9 @@ public class SecurityConfig {
     
     @Autowired
     private CustomLoginSuccessHandler successHandler;
+    
+    @Autowired
+    private JwtFilter jwtFilter;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -37,28 +43,34 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-            	    .requestMatchers(
-            	        "/",
-            	        "/index",
-            	        "/css/**",
-            	        "/images/**",
-            	        "/login",
-            	        "/register"
-            	    ).permitAll()
-            	    .requestMatchers("/admin/**").hasRole("ADMIN")
-            	    .requestMatchers("/coordinator/**").hasRole("COORDINATOR")
-            	    .requestMatchers("/student/**").hasRole("STUDENT")
-            	    .anyRequest().authenticated()
-            	)
-                    .formLogin(form -> form
-                    .loginPage("/login")
-                    .successHandler(successHandler)
-                    .permitAll()
-                )
+                .requestMatchers(
+                    "/",
+                    "/index",
+                    "/css/**",
+                    "/images/**",
+                    "/login",
+                    "/register",
+                    "/api/auth/**" // 
+                ).permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/coordinator/**").hasRole("COORDINATOR")
+                .requestMatchers("/student/**").hasRole("STUDENT")
+                .anyRequest().authenticated()
+            )
+            .sessionManagement(session -> session
+            		.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+            		)
+            .formLogin(form -> form
+                .loginPage("/login")
+                .successHandler(successHandler)
+                .permitAll()
+            )
             .logout(logout -> logout
                 .logoutSuccessUrl("/login?logout")
                 .permitAll()
             );
+
+       // http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

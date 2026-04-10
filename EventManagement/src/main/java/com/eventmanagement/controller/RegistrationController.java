@@ -5,6 +5,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.eventmanagement.service.RegistrationService;
 
@@ -15,16 +16,19 @@ public class RegistrationController {
     @Autowired
     private RegistrationService registrationService;
 
-    @GetMapping("/register/{eventId}")
-    public String registerEvent(@PathVariable Long eventId,
+    @PostMapping("/register")
+    public String registerEvent(@RequestParam Long eventId,
                                 Authentication authentication,
-                                Model model) {
+                                RedirectAttributes redirectAttributes) {
 
-        String message = registrationService.registerForEvent(
-                eventId, authentication.getName());
+        try {
+            registrationService.registerForEvent(eventId, authentication.getName());
+            redirectAttributes.addFlashAttribute("success", "Registered successfully!");
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
 
-        model.addAttribute("message", message);
-        return "student/registration-result";
+        return "redirect:/student/events";
     }
 
     @GetMapping("/my-registrations")
@@ -35,5 +39,4 @@ public class RegistrationController {
 
         return "student/my-registrations";
     }
-   
 }

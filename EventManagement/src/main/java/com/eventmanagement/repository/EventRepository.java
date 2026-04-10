@@ -22,4 +22,5 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findByStatusAndCategory(EventStatus status, String category);
 
     List<Event> findByStatusAndDate(EventStatus status, LocalDate date);
+    List<Event> findByStatusAndDateGreaterThanEqual(EventStatus status, LocalDate date);
 }

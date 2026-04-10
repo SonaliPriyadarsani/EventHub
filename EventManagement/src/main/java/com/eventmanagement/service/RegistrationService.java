@@ -10,6 +10,5 @@ public interface RegistrationService {
 
     List<Registration> getRegistrationsByUser(String userEmail);
 
-	void register(Long id, String studentEmail);
 	Registration getRegistrationById(Long id);
 }

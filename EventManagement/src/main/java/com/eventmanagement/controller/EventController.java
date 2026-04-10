@@ -1,6 +1,5 @@
 package com.eventmanagement.controller;
 
-import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -43,7 +42,7 @@ public class EventController {
     // Student: view approved events
     @GetMapping("/student/events")
     public String viewEvents(Model model) {
-        model.addAttribute("events", eventService.getApprovedEvents());
+        model.addAttribute("events", eventService.getUpcomingEvents());
         return "student/event-list";
     }
     
@@ -66,23 +65,5 @@ public class EventController {
         return "coordinator/manage-events";
     }
     
-    @GetMapping("/student/search")
-    public String searchEvents(
-            @RequestParam(required = false) String title,
-            @RequestParam(required = false) String category,
-            @RequestParam(required = false) String date,
-            Model model) {
-
-        LocalDate searchDate = null;
-
-        if (date != null && !date.isEmpty()) {
-            searchDate = LocalDate.parse(date);
-        }
-
-        model.addAttribute("events",
-                eventService.searchEvents(title, category, searchDate));
-
-        return "student/event-list";
-    }
-
+    
 }

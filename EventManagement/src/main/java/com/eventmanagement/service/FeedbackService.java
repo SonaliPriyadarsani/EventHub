@@ -12,4 +12,5 @@ public interface FeedbackService {
     List<Feedback> getFeedbackByEvent(Long eventId);
 
 	void saveFeedback(Feedback feedback);
+	Double getAverageRating(Long eventId);
 }

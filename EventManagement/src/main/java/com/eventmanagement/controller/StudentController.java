@@ -2,7 +2,6 @@ package com.eventmanagement.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -11,16 +10,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.eventmanagement.model.Event;
 import com.eventmanagement.model.Registration;
 import com.eventmanagement.service.EventService;
 import com.eventmanagement.service.RegistrationService;
 import com.eventmanagement.util.CertificateUtil;
-import com.eventmanagement.util.SecurityUtil;
 
 @Controller
+@RequestMapping("/student")
+
 public class StudentController {
 
     @Autowired
@@ -29,13 +29,13 @@ public class StudentController {
     @Autowired
     private RegistrationService registrationService;
 
-    @GetMapping("/student/dashboard")
+    @GetMapping("/dashboard")
     public String studentDashboard(Model model, Authentication authentication) {
 
         String email = authentication.getName();
 
         // all upcoming approved events
-        List<Event> events = eventService.getApprovedUpcomingEvents();
+        List<Event> events = eventService.getApprovedEvents();
 
         // student registrations
         List<Registration> registrations =
@@ -50,32 +50,15 @@ public class StudentController {
         model.addAttribute("username", email);
 
         return "student/student-dashboard";
-    }    @GetMapping("/student/events")
+    }    
+    @GetMapping("/events")
     public String viewApprovedEvents(Model model) {
-        model.addAttribute("events", eventService.getApprovedUpcomingEvents());
+        model.addAttribute("events", eventService.getUpcomingEvents());
         return "student/event-list";
     }
-
-    @PostMapping("/student/register/{id}")
-    public String registerEvent(@PathVariable Long id) {
-
-        Event event = eventService.getEventById(id);
-
-        if(event.getDate().isBefore(LocalDate.now())) {
-            return "redirect:/student/events?error=expired";
-        }
-
-        String studentEmail = SecurityUtil.getLoggedInUserEmail();
-        registrationService.register(id, studentEmail);
-
-        return "redirect:/student/my-registrations";
-    }
-
-    @GetMapping("/student/feedback")
-    public String feedbackForm() {
-        return "student/feedback-form";
-    }
-    @GetMapping("/student/certificate/{registrationId}")
+   
+ 
+    @GetMapping("/certificate/{registrationId}")
     public void downloadCertificate(@PathVariable Long registrationId,
                                     HttpServletResponse response) throws IOException {
 
@@ -94,5 +77,6 @@ public class StudentController {
                 response.getOutputStream()
         );
     }
-
+    
+    
 }

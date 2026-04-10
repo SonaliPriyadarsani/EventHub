@@ -1,6 +1,10 @@
 package com.eventmanagement.service;
 
-import java.util.Map;
+import java.util.List;
+
+import com.eventmanagement.model.Event;
+
+import jakarta.servlet.http.HttpServletResponse;
 
 public interface ReportService {
 
@@ -10,5 +14,7 @@ public interface ReportService {
 
     long getTotalRegistrations();
 
-    Map<String, Long> getRegistrationsPerEvent();
+    List<Event> getAllEvents();
+    void generateEventReport(Long eventId, HttpServletResponse response);
+
 }
